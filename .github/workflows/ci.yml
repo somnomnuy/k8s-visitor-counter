@@ -1,17 +1,13 @@
 name: CI
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
+on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Build Docker image
-        run: docker build -t visitor-app:ci .
+    - uses: actions/checkout@v4
+    - name: Build image
+      run: docker build -t visitor-app:ci .
+    - name: Validate Kubernetes manifests
+      run: |
+        curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+        ./kubeconform -ignore-missing-schemas -summary k8s/

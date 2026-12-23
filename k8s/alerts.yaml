@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: web-alerts
+  labels: {release: monitoring}
+spec:
+  groups:
+  - name: web
+    rules:
+    - alert: WebDown
+      expr: kube_deployment_status_replicas_available{deployment="web"} < 1
+      for: 1m
+      labels: {severity: critical}
+      annotations: {summary: "No web pods available"}
+    - alert: HighErrorRate
+      expr: |
+        sum(rate(http_requests_total{job="web",status=~"5.."}[1m]))
+        / sum(rate(http_requests_total{job="web"}[1m])) > 0.05
+      for: 1m
+      labels: {severity: warning}
+      annotations: {summary: "5xx error rate above 5%"}
