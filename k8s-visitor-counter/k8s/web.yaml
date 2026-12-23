@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: web-config}
+data:
+  REDIS_HOST: redis
+  APP_TITLE: My K8s Project
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+      - name: web
+        image: visitor-app:1.0
+        ports: [{containerPort: 5000}]
+        envFrom: [{configMapRef: {name: web-config}}]
+        readinessProbe:
+          httpGet: {path: /readyz, port: 5000}
+        livenessProbe:
+          httpGet: {path: /livez, port: 5000}
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: 300m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  type: NodePort
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 5000}]
