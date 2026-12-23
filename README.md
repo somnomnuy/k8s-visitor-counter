@@ -86,29 +86,29 @@ minikube stop
 ## Demos
 
 ### 1. Self-healing
-
+ 
 Delete a Pod and Kubernetes recreates it automatically.
-
+ 
 ```bash
 kubectl delete pod -l app=web
 kubectl get pods -w
 ```
-
-
-
+ 
+![self-healing](docs/self-healing.png)
+ 
 ### 2. Rolling update and rollback
-
+ 
 ```bash
 minikube image build -t visitor-app:1.1 .
 kubectl set image deployment/web web=visitor-app:1.1
 kubectl rollout status deployment/web
 kubectl rollout undo deployment/web
 ```
-
-
-
+ 
+![rolling-update](docs/rolling-update.png)
+ 
 ### 3. Autoscaling
-
+ 
 ```bash
 minikube addons enable metrics-server
 kubectl apply -f k8s/hpa.yaml
@@ -116,6 +116,8 @@ kubectl run load --image=busybox:1.36 --restart=Never -- sh -c "while true; do w
 kubectl get hpa -w
 kubectl delete pod load
 ```
+ 
+![hpa](docs/hpa.png)
 
 
 
