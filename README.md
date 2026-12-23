@@ -1,6 +1,6 @@
 # Kubernetes Visitor Counter
 
-![CI](https://github.com/YOUR_USERNAME/k8s-visitor-counter/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/somnomnuy/k8s-visitor-counter/actions/workflows/ci.yml/badge.svg)
 
 A small Flask web app that counts page visits using Redis, deployed on a local Kubernetes cluster (minikube) and monitored with Prometheus and Grafana.
 
